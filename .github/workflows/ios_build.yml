@@ -1,0 +1,42 @@
+name: Build iOS IPA (شوارد المتنبي)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    name: Build iOS Unsigned IPA
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Install Flutter dependencies
+        run: flutter pub get
+
+      - name: Verify iOS CocoaPods & Build Release (No Codesign)
+        run: |
+          flutter build ios --release --no-codesign
+
+      - name: Package Runner.app into IPA
+        run: |
+          mkdir -p build/ipa/Payload
+          cp -r build/ios/iphoneos/Runner.app build/ipa/Payload/
+          cd build/ipa
+          zip -r -9 Shawarid_AlMutanabbi.ipa Payload
+
+      - name: Upload iOS IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Shawarid_AlMutanabbi-iOS-IPA
+          path: build/ipa/Shawarid_AlMutanabbi.ipa
+          retention-days: 30
