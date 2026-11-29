@@ -52,7 +52,7 @@ class _QafiyahScreenState extends State<QafiyahScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             scrollDirection: Axis.horizontal,
             itemCount: groups.length,
-            separatorBuilder: (_, _) => const SizedBox(width: 10),
+            separatorBuilder: (context, index) => const SizedBox(width: 10),
             itemBuilder: (context, index) {
               final group = groups[index];
               final isSelected = group.letter == activeGroup.letter;

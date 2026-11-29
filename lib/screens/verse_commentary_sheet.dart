@@ -180,7 +180,7 @@ class _VerseCommentaryScreenState extends State<VerseCommentaryScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
               scrollDirection: Axis.horizontal,
               itemCount: CommentaryBook.allBooks.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 8),
+              separatorBuilder: (context, index) => const SizedBox(width: 8),
               itemBuilder: (context, index) {
                 final book = CommentaryBook.allBooks[index];
                 final isSelected = book.id == _selectedBookId;
