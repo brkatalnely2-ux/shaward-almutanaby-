@@ -20,12 +20,21 @@ jobs:
           channel: 'stable'
           cache: true
 
+      - name: Regenerate iOS project matching runner Flutter & Xcode
+        run: |
+          cp -r ios/Runner/Assets.xcassets/AppIcon.appiconset /tmp/AppIcon.appiconset
+          rm -rf ios
+          flutter create --platforms=ios --org com.diwan.mutanabbi --project-name diwan_mutanabbi .
+          rm -rf ios/Runner/Assets.xcassets/AppIcon.appiconset
+          cp -r /tmp/AppIcon.appiconset ios/Runner/Assets.xcassets/AppIcon.appiconset
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName شوارد المتنبي" ios/Runner/Info.plist || \
+            /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string شوارد المتنبي" ios/Runner/Info.plist
+
       - name: Install Flutter dependencies
         run: flutter pub get
 
-      - name: Verify iOS CocoaPods & Build Release (No Codesign)
-        run: |
-          flutter build ios --release --no-codesign
+      - name: Build iOS Release (No Codesign)
+        run: flutter build ios --release --no-codesign
 
       - name: Package Runner.app into IPA
         run: |
